@@ -10,6 +10,7 @@
     --yellow: #ffe52e;
     --blue: #174bd4;
     --green: #20cf82;
+    --gold: #ffe52e;
 }
 
 body {
@@ -296,6 +297,46 @@ h1 {
     box-shadow: 2px 2px 0 var(--ink);
 }
 
+.next-btn {
+    padding: 11px 18px;
+    border: 3px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: 4px 4px 0 var(--ink);
+    color: var(--ink);
+    background: var(--gold);
+    font-weight: 900;
+}
+
+.result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.result-actions .primary-btn,
+.result-actions .secondary-btn {
+    width: 210px;
+    height: 58px;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.secondary-btn {
+    height: 58px;
+    padding: 16px 22px;
+    border: 3px solid var(--ink);
+    border-radius: 10px;
+    color: var(--ink);
+    background: white;
+    box-shadow: 7px 7px 0 var(--ink);
+    font-weight: 900;
+}
+
 .score {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -510,6 +551,29 @@ h1 {
     margin-top: 10px;
 }
 
+/* 結果画面のボタンは高さと配置を完全に揃える */
+.result-card .result-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 210px);
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.result-card .result-actions .primary-btn,
+.result-card .result-actions .secondary-btn {
+    width: 210px;
+    height: 58px;
+    min-height: 58px;
+    margin: 0;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    line-height: 1;
+}
+
 @media (max-width: 700px) {
     .app-shell {
         width: min(100% - 24px, 980px);
@@ -672,5 +736,11 @@ h1 {
     .result-card {
         min-height: 620px;
         padding: 28px 16px;
+    }
+}
+
+@media (max-width: 470px) {
+    .result-card .result-actions {
+        grid-template-columns: 210px;
     }
 }
